@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Приглашение на свадьбу Егора и Лизы</title>
+    <meta name="description" content="Свадебное приглашение">
+    <link rel="preload" href="video/wedding-bg.mp4" as="video" type="video/mp4">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="locked">
+    <video class="site-bg-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <source src="video/wedding-bg.mp4" type="video/mp4">
+    </video>
+    <div class="site-bg-overlay" aria-hidden="true"></div>
+    <div class="site-vignette" aria-hidden="true"></div>
+
+    <header class="header" aria-label="Навигация по приглашению">
+      <nav class="header-nav" aria-label="Разделы приглашения">
+        <a href="#invitation">Приглашение</a>
+        <a href="#place">Место</a>
+        <a href="#dress-code">Dress-code</a>
+        <a href="#details">Детали</a>
+        <a href="#form">Форма</a>
+      </nav>
+      <button class="menu-button" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="lock-screen" aria-label="Разблокировка приглашения">
+        <div class="lock-card content-inner">
+          <figure class="lock-photo">
+            <img src="photos/image-1.jpeg" alt="Егор и Лиза" fetchpriority="high" decoding="async">
+          </figure>
+          <button class="unlock-button" type="button" aria-label="Разблокировать приглашение">
+            <span class="lock-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" focusable="false">
+                <circle cx="32" cy="32" r="31"></circle>
+                <path d="M22 30v-6c0-6 4-10 10-10s10 4 10 10v6"></path>
+                <rect x="20" y="30" width="24" height="22"></rect>
+                <circle cx="32" cy="39" r="3"></circle>
+                <path d="M32 42v6"></path>
+              </svg>
+            </span>
+            <span>Разблокируйте<br>приглашение</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="invite" id="invite">
+        <section class="hero">
+          <div class="hero-content content-inner" aria-label="Егор и Лиза">
+            <img class="hero-names-image" src="photos/StartText.png" alt="Егор и Лиза" decoding="async">
+            <div class="countdown" data-deadline="2026-08-20T16:30:00+03:00" aria-label="Обратный отсчет до свадьбы">
+              <div>
+                <span data-countdown-days>00</span>
+                <small>дней</small>
+              </div>
+              <div>
+                <span data-countdown-hours>00</span>
+                <small>часов</small>
+              </div>
+              <div>
+                <span data-countdown-minutes>00</span>
+                <small>минут</small>
+              </div>
+              <div>
+                <span data-countdown-seconds>00</span>
+                <small>секунд</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="intro" id="invitation">
+          <div class="invite-copy content-inner">
+            <h2 class="invite-heading">
+              <span class="script-accent">Дорогие наши</span>
+              <span class="heading-line">родные и друзья!</span>
+            </h2>
+            <p>Вы получили эту ссылку,<br>а значит мы спешим сообщить вам важную новость!</p>
+            <p class="script-accent statement">Мы женимся!</p>
+            <p>И очень хотим разделить<br>с вами этот счастливый праздник.</p>
+            <span class="ornament-divider" aria-hidden="true"></span>
+          </div>
+        </section>
+
+        <section class="calendar-section">
+          <div class="content-inner">
+            <h2>Август 2026</h2>
+            <div class="calendar" aria-label="Календарь на август 2026">
+              <span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span>
+              <i></i><i></i><i></i><i></i><i></i><time>1</time><time>2</time>
+              <time>3</time><time>4</time><time>5</time><time>6</time><time>7</time><time>8</time><time>9</time>
+              <time>10</time><time>11</time><time>12</time><time>13</time><time>14</time><time>15</time><time>16</time>
+              <time>17</time><time>18</time><time>19</time><time class="wedding-day"><span>20</span></time><time>21</time><time>22</time><time>23</time>
+              <time>24</time><time>25</time><time>26</time><time>27</time><time>28</time><time>29</time><time>30</time>
+              <time>31</time>
+            </div>
+          </div>
+        </section>
+
+        <section class="timeline-section">
+          <div class="content-inner">
+            <div class="timeline" aria-label="Программа дня">
+              <article class="event">
+                <div class="event-time">16.30</div>
+                <div class="event-title">Сбор гостей</div>
+                <p>Встречаемся, обнимаемся и настраиваемся на праздничный вечер</p>
+              </article>
+              <article class="event">
+                <div class="event-time">17.00</div>
+                <div class="event-title">Церемония</div>
+                <p>Самый трогательный момент дня</p>
+              </article>
+              <article class="event">
+                <div class="event-time">18.00</div>
+                <div class="event-title">Банкет</div>
+                <p>Время вкусной еды, танцев и развлечений</p>
+              </article>
+              <article class="event">
+                <div class="event-time">00.00</div>
+                <div class="event-title">Финал</div>
+                <p>Мы очень благодарны, что Вы провели с нами этот чудесный день!</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="place" id="place">
+          <div class="place-content content-inner">
+            <span class="ornament-divider" aria-hidden="true"></span>
+            <div class="place-grid">
+              <div class="place-copy">
+                <h2>Место проведения</h2>
+                <p class="venue">Загородная резиденция KAMNEVO</p>
+                <p>село Кулига, ул. Виктора Соколова, 7<br>(заезд во вторые ворота, после ресторана Skaza)</p>
+                <a class="outline-link" href="https://yandex.ru/maps/-/CPw-yFOK" target="_blank" rel="noopener noreferrer">Посмотреть на карте</a>
+              </div>
+              <img class="place-image" src="photos/KAMNEVO_foto.jpg" alt="Загородная резиденция KAMNEVO" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </section>
+
+        <section class="dress-code" id="dress-code">
+          <div class="dress-code-content content-inner">
+            <span class="ornament-divider" aria-hidden="true"></span>
+            <h2>Dress-code</h2>
+            <p>Будем признательны, если вы поддержите цветовую гамму нашей свадьбы</p>
+            <img class="dress-code-image" src="photos/DressCode.png" alt="Палитра дресс-кода" loading="lazy" decoding="async">
+          </div>
+        </section>
+
+        <section class="details" id="details">
+          <div class="details-content content-inner">
+            <span class="ornament-divider" aria-hidden="true"></span>
+            <h2>Детали</h2>
+            <p>Дорогие гости, приносите с собой веселье и радость в душе,<br>а подарки — в конверте!</p>
+            <p class="details-note">По всем вопросам, связанным с торжественным вечером и сюрпризами, обращаться к нашему организатору — Юлии:</p>
+            <a class="phone-link" href="tel:+79923129332">+7 992 312 9332</a>
+          </div>
+        </section>
+
+        <section class="rsvp" id="form">
+          <div class="rsvp-content content-inner">
+            <span class="ornament-divider" aria-hidden="true"></span>
+            <h2>Подтвердите присутствие</h2>
+            <p>Пожалуйста, заполните короткую анкету.</p>
+            <form class="rsvp-form" id="rsvp-form">
+              <label class="form-field">
+                <span>ФИО гостя</span>
+                <input type="text" name="name" autocomplete="name" required>
+              </label>
+
+              <label class="form-field select-field">
+                <span>Сможете ли присутствовать</span>
+                <select name="presence" required>
+                  <option value="" selected disabled>Выберите вариант</option>
+                  <option value="Я с удовольствием приду">Я с удовольствием приду</option>
+                  <option value="Буду со своей парой">Буду со своей парой</option>
+                  <option value="К сожалению, не смогу присутствовать">К сожалению, не смогу присутствовать</option>
+                  <option value="Сообщу позже">Сообщу позже</option>
+                </select>
+              </label>
+
+              <fieldset class="form-group drinks-group">
+                <legend>Что предпочитаете из напитков</legend>
+                <label data-drink-option data-exclusive-drink><input type="checkbox" name="drinks" value="Пью все!"> <span>Пью все!</span></label>
+                <label data-drink-option data-exclusive-drink><input type="checkbox" name="drinks" value="Не пью алкоголь"> <span>Не пью алкоголь</span></label>
+                <label data-drink-option><input type="checkbox" name="drinks" value="Красное вино"> <span>Красное вино</span></label>
+                <label data-drink-option><input type="checkbox" name="drinks" value="Белое вино"> <span>Белое вино</span></label>
+                <label data-drink-option><input type="checkbox" name="drinks" value="Шампанское"> <span>Шампанское</span></label>
+                <label data-drink-option><input type="checkbox" name="drinks" value="Водка"> <span>Водка</span></label>
+                <label data-drink-option><input type="checkbox" name="drinks" value="Виски"> <span>Виски</span></label>
+                <label data-drink-option><input type="checkbox" name="drinks" value="Коньяк"> <span>Коньяк</span></label>
+              </fieldset>
+
+              <label class="form-field">
+                <span>Комментарий / пожелания</span>
+                <textarea name="comment" rows="4"></textarea>
+              </label>
+
+              <button class="form-button" type="submit">Отправить ответ</button>
+              <p id="form-status" class="form-status" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+
+        <footer class="final">
+          <div class="final-content content-inner">
+            <span class="final-mark" aria-hidden="true">♡</span>
+            <p>С любовью,</p>
+            <p class="script-signature">Егор и Лиза</p>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
