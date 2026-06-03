@@ -81,6 +81,10 @@ body.nav-open {
   overflow: hidden;
 }
 
+body.submission-lock {
+  overflow: hidden;
+}
+
 button,
 a {
   font: inherit;
@@ -817,6 +821,17 @@ p {
   width: min(100%, 620px);
   margin: 32px auto 0;
   text-align: left;
+  transition: opacity 360ms ease, transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rsvp-form[hidden] {
+  display: none !important;
+}
+
+.rsvp-form.is-sent-away {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-90px);
 }
 
 .form-button {
@@ -1020,6 +1035,125 @@ p {
 
 .form-status[data-status="error"] {
   color: #f3c9c9;
+}
+
+.rsvp-complete[hidden] {
+  display: none;
+}
+
+.rsvp-complete {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  width: min(100%, 620px);
+  margin: 36px auto 0;
+  text-align: center;
+  animation: submissionFadeIn 520ms ease both;
+}
+
+.rsvp-complete p {
+  margin: 0 !important;
+  color: var(--gold);
+  font-size: clamp(26px, 2.8vw, 42px) !important;
+  line-height: 1.18 !important;
+}
+
+.repeat-form-button {
+  margin-top: 0;
+}
+
+.submission-screen[hidden] {
+  display: none;
+}
+
+.submission-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  color: var(--gold);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, rgba(15, 42, 34, 0.56) 0%, rgba(5, 20, 16, 0.74) 76%),
+    rgba(5, 20, 16, 0.46);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: submissionFadeIn 420ms ease both;
+}
+
+.submission-panel {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  width: min(100%, 760px);
+}
+
+.submission-loader {
+  display: grid;
+  place-items: center;
+  width: clamp(78px, 8vw, 116px);
+  height: clamp(78px, 8vw, 116px);
+  border: 1px solid rgba(243, 230, 201, 0.20);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: submissionSpin 1s linear infinite;
+}
+
+.submission-kicker,
+.submission-message {
+  margin: 0;
+}
+
+.submission-kicker {
+  color: var(--gold-soft);
+  font-size: clamp(22px, 2.2vw, 34px);
+  line-height: 1.1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.submission-message {
+  max-width: 760px;
+  color: var(--gold);
+  font-size: clamp(42px, 6vw, 84px);
+  line-height: 1.04;
+}
+
+.submission-screen.is-success .submission-loader,
+.submission-screen.is-error .submission-loader {
+  border: 0;
+  animation: none;
+}
+
+.submission-screen.is-error .submission-loader::before {
+  font-size: clamp(66px, 7vw, 108px);
+  line-height: 1;
+}
+
+.submission-screen.is-success .submission-loader {
+  display: none;
+}
+
+.submission-screen.is-error .submission-loader::before {
+  content: "!";
+}
+
+@keyframes submissionFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes submissionSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .final {
