@@ -5,11 +5,15 @@ const menuButton = document.querySelector(".menu-button");
 const countdown = document.querySelector(".countdown");
 const rsvpForm = document.querySelector("#rsvp-form");
 const formStatus = document.querySelector("#form-status");
+const submissionScreen = document.querySelector("#submission-screen");
+const rsvpComplete = document.querySelector("#rsvp-complete");
+const repeatFormButton = document.querySelector("#repeat-form-button");
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwGFUyP8Z-qd68Pr8KXg0MXyQdmkgcFJ7s8eW8NkcDAKHyHSXnO6dT5pc0KTd_WOxHD/exec";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let isUnlocking = false;
 let revealObserver;
 let countdownTimer;
+let rsvpSubmitted = false;
 
 function unlockInvite() {
   if (isUnlocking) {
@@ -110,98 +114,121 @@ function setFormStatus(message, type = "") {
   formStatus.dataset.status = type;
 }
 
+function wait(ms) {
+  return new Promise((resolve) => {
+    window.setTimeout(resolve, ms);
+  });
+}
+
+function setFormDisabled(isDisabled) {
+  rsvpForm?.querySelectorAll("input, select, textarea, button").forEach((element) => {
+    element.disabled = isDisabled;
+  });
+}
+
+function setSubmissionScreen(state, kicker, message) {
+  if (!submissionScreen) {
+    return;
+  }
+
+  submissionScreen.hidden = false;
+  submissionScreen.classList.remove("is-loading", "is-success", "is-error");
+  submissionScreen.classList.add(`is-${state}`);
+  document.body.classList.add("submission-lock");
+
+  const kickerElement = submissionScreen.querySelector("[data-submission-kicker]");
+  const messageElement = submissionScreen.querySelector("[data-submission-message]");
+
+  if (kickerElement) {
+    kickerElement.textContent = kicker;
+  }
+
+  if (messageElement) {
+    messageElement.textContent = message;
+  }
+}
+
+function hideSubmissionScreen() {
+  if (!submissionScreen) {
+    return;
+  }
+
+  submissionScreen.hidden = true;
+  submissionScreen.classList.remove("is-loading", "is-success", "is-error");
+  document.body.classList.remove("submission-lock");
+}
+
 function setupRsvpForm() {
   if (!rsvpForm) {
     return;
   }
 
-  const drinkInputs = [...rsvpForm.querySelectorAll('input[name="drinks"]')];
-  const exclusiveDrinkInputs = drinkInputs.filter((input) => input.closest("[data-exclusive-drink]"));
-
-  function updateDrinkOptions() {
-    const hasExclusiveDrink = exclusiveDrinkInputs.some((input) => input.checked);
-
-    drinkInputs.forEach((input) => {
-      const isExclusive = exclusiveDrinkInputs.includes(input);
-
-      if (isExclusive) {
-        return;
-      }
-
-      if (hasExclusiveDrink) {
-        input.checked = false;
-      }
-
-      input.closest("label")?.toggleAttribute("hidden", hasExclusiveDrink);
-    });
-  }
-
-  drinkInputs.forEach((input) => {
-    input.addEventListener("change", () => {
-      const isExclusive = exclusiveDrinkInputs.includes(input);
-
-      if (isExclusive && input.checked) {
-        exclusiveDrinkInputs.forEach((exclusiveInput) => {
-          if (exclusiveInput !== input) {
-            exclusiveInput.checked = false;
-          }
-        });
-      }
-
-      if (!isExclusive && input.checked) {
-        exclusiveDrinkInputs.forEach((exclusiveInput) => {
-          exclusiveInput.checked = false;
-        });
-      }
-
-      updateDrinkOptions();
-    });
-  });
-
-  rsvpForm.addEventListener("reset", () => {
-    window.setTimeout(updateDrinkOptions, 0);
-  });
-
   rsvpForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const submitButton = rsvpForm.querySelector("button[type='submit']");
+    if (rsvpSubmitted) {
+      return;
+    }
+
     const formData = new FormData(rsvpForm);
     const params = new URLSearchParams();
-    const drinks = formData.getAll("drinks").filter(Boolean).join(", ");
 
     params.set("name", String(formData.get("name") || "").trim());
     params.set("presence", String(formData.get("presence") || ""));
-    params.set("drinks", drinks);
+    params.set("drinks", "");
     params.set("comment", String(formData.get("comment") || "").trim());
 
-    setFormStatus("Отправляем...", "pending");
-
-    if (submitButton) {
-      submitButton.disabled = true;
-    }
+    setFormStatus("", "");
+    rsvpForm.classList.add("is-sent-away");
+    rsvpForm.setAttribute("aria-hidden", "true");
+    setFormDisabled(true);
+    await wait(360);
+    rsvpForm.hidden = true;
+    setSubmissionScreen("loading", "Отправляем ответ", "Минутку...");
 
     try {
       if (GOOGLE_SCRIPT_URL.includes("ВСТАВИТЬ_ССЫЛКУ")) {
         throw new Error("Google Apps Script URL is not configured");
       }
 
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        body: params
-      });
+      await Promise.all([
+        fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: params
+        }),
+        wait(1200)
+      ]);
 
+      rsvpSubmitted = true;
       rsvpForm.reset();
-      updateDrinkOptions();
-      setFormStatus("Спасибо! Ваш ответ отправлен", "success");
+      setSubmissionScreen("success", "Все отправлено!", "Спасибо за ваш ответ");
+      await wait(2200);
+      hideSubmissionScreen();
+      rsvpComplete?.removeAttribute("hidden");
     } catch (error) {
+      setSubmissionScreen("error", "Ошибка отправки", "Попробуйте еще раз");
+      await wait(1800);
+      hideSubmissionScreen();
+      rsvpForm.hidden = false;
+      rsvpForm.classList.remove("is-sent-away");
+      rsvpForm.removeAttribute("aria-hidden");
+      setFormDisabled(false);
       setFormStatus("Ошибка отправки. Попробуйте еще раз", "error");
-    } finally {
-      if (submitButton) {
-        submitButton.disabled = false;
-      }
     }
+  });
+
+  repeatFormButton?.addEventListener("click", () => {
+    rsvpSubmitted = false;
+    rsvpComplete?.setAttribute("hidden", "");
+    rsvpForm.hidden = false;
+    rsvpForm.classList.remove("is-sent-away");
+    rsvpForm.removeAttribute("aria-hidden");
+    rsvpForm.reset();
+    setFormDisabled(false);
+    setFormStatus("", "");
+    rsvpForm.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    rsvpForm.querySelector('input[name="name"]')?.focus({ preventScroll: true });
   });
 }
 
